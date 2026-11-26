@@ -4,6 +4,7 @@ description: Scaffold a pnpm workspace monorepo with Turborepo, reusable Oxlint 
 license: MIT
 compatibility: Requires pnpm
 metadata:
+  version: "0.2.0"
   author: Andrey Mikhaylov (@lolmaus)
 ---
 
@@ -21,10 +22,10 @@ Use exact version numbers for external `dependencies` and `devDependencies`, kee
 
 - Use `pnpm --version` to check pnpm's version. If pnpm is unavailable or below `11.0.0`, report failure and stop.
 
-- Read the pinned Node version from `.nvmrc` in the project root. If `.nvmrc` does not exist, learn the current Node release by running:
+- Read the pinned Node version from `.nvmrc` in the project root. If `.nvmrc` does not exist, learn the latest stable Node release by running:
 
   ```sh
-  curl -fsSL https://nodejs.org/dist/index.tab | awk 'NR == 2 {sub(/^v/, "", $1); print $1}'
+  curl -fsSL https://nodejs.org/dist/index.tab | awk '!found && $1 ~ /^v[0-9]+\.[0-9]+\.[0-9]+$/ {sub(/^v/, "", $1); print $1; found=1}'
   ```
 
   Pin the learned version by writing it into `.nvmrc`.
